@@ -44,6 +44,7 @@ The goal is to keep everyone aligned even when different agents are used.
 
 ## Documentation Update Rules
 - When architecture/specs/plans change, update the corresponding document (01/02/03)
+- Whenever possible, keep only the three core documents (01/02/03) directly under `docs/`, with subfolders for specific purposes as needed
 - If the current task contradicts a document, update the document first, then change the code
 - Record significant changes in `docs/reports` using the format `yymmdd-HHMM-NN-task-keyword.md`
 - Template: `docs/reports/_template.md`

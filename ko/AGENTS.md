@@ -44,6 +44,7 @@ The goal is to keep everyone aligned even when different agents are used.
 
 ## 문서 업데이트 규칙
 - 구조/스펙/기획 변경 시 해당 문서(01/02/03)를 반드시 업데이트
+- `docs/` 바로 아래에 기본 문서(01/02/03) 외의 파일 추가는 최대한 지양하고, 필요 시 목적별 하위 폴더 생성 가능
 - 이번 작업이 문서 내용과 다르면 먼저 문서를 갱신한 뒤 코드 수정
 - 중대한 변경사항/기록 필요 작업은 `docs/reports`에 `yymmdd-HHMM-NN-작업키워드.md` 형식으로 기록
 - 템플릿: `docs/reports/_template.md`
