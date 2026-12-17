@@ -26,7 +26,8 @@ root
 │  ├─ ui                                 # 공용 UI 컴포넌트
 │  └─ utils                              # 공용 유틸리티
 │
-├─ docs                                  # ✅ AI 에이전트 컨텍스트 폴더
+├─ AGENTS.md                             # 에이전트 작업 지침
+├─ docs                                  # 프로젝트 문서
 │  ├─ 01-folder-architecture.md
 │  ├─ 02-specs.md
 │  ├─ 03-product-plan.md

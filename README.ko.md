@@ -1,179 +1,64 @@
-[English](README.md)
+<h1 align="center">
+  <img src="media/cover-ko.webp" width="100%" alt="Agent Docs Architecture — 에이전트 루프를 정의하는 Markdown 지침">
+</h1>
 
-# Austin's Docs Architecture for AI
+<p align="center">
+  <a href="README.md">English</a> &nbsp;·&nbsp;
+  <a href="ko/">템플릿</a> &nbsp;·&nbsp;
+  <a href="media/workflow-ko.png">작업 흐름도</a> &nbsp;·&nbsp;
+  <a href="LICENSE">라이선스</a>
+</p>
 
-AI 코딩 에이전트와 사람이 같은 기준으로 협업할 수 있도록 설계한 docs-first 저장소 템플릿입니다.
+## 설계 철학
 
-긴 프롬프트를 매번 다시 설명하는 대신, 프로젝트 규칙과 제품 맥락을 저장소 안의 고정된 문서 구조로 관리합니다. 이때 docs는 프로젝트 운영을 위한 single source of truth(단일 진실의 원천) 역할을 합니다. 에이전트는 작업 전에 필요한 문서를 읽고, 범위와 규칙을 확인한 뒤, 구현과 기록을 이어서 수행합니다.
+**프로젝트에 관한 모든 정보는 프로젝트 폴더 안에 파일로 남겨야 합니다.**
 
-## 무엇을 해결하나
+결정의 근거가 특정 에이전트의 컨텍스트나 메모리에만 남아 있다면 이미 그 플랫폼에 종속된 셈입니다. 어떤 에이전트에게든 프로젝트 폴더만 건네면 하던 일을 이어갈 수 있어야 합니다.
 
-- 프로젝트 맥락이 채팅 히스토리에만 남아 사라지는 문제
-- 세션이 바뀔 때마다 에이전트가 같은 설명을 반복해서 요구하는 문제
-- 아키텍처, 스펙, 제품 범위가 코드와 따로 노는 문제
-- 후속 TODO와 작업 이력이 흩어져 인수인계가 어려운 문제
+<img src="media/philosophy.webp" width="100%" alt="두 대리석 손이 두루마리 하나를 주고받는 모습으로 에이전트가 같은 문서를 통해 작업을 이어가는 과정을 표현한 부조">
 
-## 핵심 구성
+저는 모든 프로젝트에서 `docs/`의 문서를 작업의 기준(SSOT)으로 삼습니다. `AGENTS.md`에는 작업을 시작하기 전에 이 문서를 읽고, 결정 사항과 변경 내용, 남은 일을 같은 폴더에 기록하도록 명시합니다.
 
-- `AGENTS.md`
-  - 에이전트 공통 작업 합의서
-  - 작업 전 필독 문서, 체크리스트, 변경 규칙 정의
-- `docs/01-folder-architecture.md`
-  - 저장소 구조와 폴더 책임 정의
-- `docs/02-specs.md`
-  - 기술 스택, 구현 규칙, 제약 사항 정의
-- `docs/03-product-plan.md`
-  - 제품 범위, 사용자, 핵심 기능 정의
-- `docs/reports/`
-  - 완료 작업과 중요한 변경 기록
-- `docs/todo/`
-  - 지금 처리하지 못한 후속 작업 관리
+## 빠른 시작
 
-## 저장소 구조
+프로젝트를 열고 에이전트에게 이렇게 요청하세요.
 
-```text
-.
-├─ README.md          # English
-├─ README.ko.md       # 한국어
-├─ LICENSE
-├─ en                 # ← English template bundle
-│  ├─ AGENTS.md
-│  └─ docs
-│     ├─ 01-folder-architecture.md
-│     ├─ 02-specs.md
-│     ├─ 03-product-plan.md
-│     ├─ reports
-│     │  └─ _template.md
-│     └─ todo
-│        ├─ 00-todo-list.md
-│        └─ _template.md
-└─ ko                 # ← 한국어 템플릿 번들
-   ├─ AGENTS.md
-   └─ docs
-      ├─ 01-folder-architecture.md
-      ├─ 02-specs.md
-      ├─ 03-product-plan.md
-      ├─ reports
-      │  └─ _template.md
-      └─ todo
-         ├─ 00-todo-list.md
-         └─ _template.md
-```
+> 아래 저장소의 한국어 템플릿을 이 프로젝트에 적용해 줘. README에 나온 순서대로 진행해 줘. 기존 규칙과 문서는 보존하고 작업이 끝나면 변경 내역을 보여 줘.
+>
+> <https://github.com/EunHyeokJung/austin-docs-architecture>
 
-각 언어 폴더(`en/`, `ko/`)에 `AGENTS.md` + `docs/` 완전한 템플릿 번들이 들어 있습니다.
+<details>
+<summary>에이전트와 개발자를 위한 설정 순서</summary>
 
-## 동작 방식
+1. **프로젝트를 파악합니다.** 기존 지침, 폴더 구조, 설정 파일과 문서를 읽습니다. 대상 사용자나 기능 범위, 기술 스택, 개발 규칙이 불분명하면 사용자에게 물어봅니다.
+2. **언어를 선택합니다.** [ZIP 파일을 내려받거나](https://github.com/EunHyeokJung/austin-docs-architecture/archive/refs/heads/main.zip) 이 저장소를 별도 폴더에 복제합니다. 한국어 템플릿은 [ko/](ko/), 영어 템플릿은 [en/](en/)에 있습니다. 따로 지정하지 않으면 프로젝트에서 쓰는 언어를 따릅니다.
+3. **파일을 합칩니다.** 선택한 폴더의 `AGENTS.md`와 `docs/`를 프로젝트 루트에 둡니다. 없는 파일만 복사하고 기존 파일은 내용을 비교해 합칩니다. 기존 README와 라이선스는 그대로 둡니다.
+4. **예시를 실제 내용으로 바꿉니다.** `AGENTS.md`의 체크리스트와 세 핵심 문서를 프로젝트에 맞게 수정합니다. TaskFlow와 React 기술 스택은 예시입니다. 기존 TODO는 보존하고 새 프로젝트라면 목록을 비워 둡니다.
+5. **설정을 확인합니다.** 문서를 모두 채운 뒤 예시 안내 문구와 `AGENTS.md` 맨 위의 초기 설정 주석을 지웁니다. 두 `_template.md` 파일은 남겨 두고, TODO 목록에 적힌 파일이 모두 있는지 확인합니다.
 
-1. 프로젝트 시작 시 `AGENTS.md`와 `docs/01`, `docs/02`, `docs/03`에 팀 규칙과 제품 맥락을 기록합니다.
-2. 에이전트는 작업 전에 해당 문서와 `docs/todo/00-todo-list.md`를 읽습니다.
-3. 요청이 문서와 충돌하면 문서를 먼저 갱신한 뒤 작업합니다.
-4. 중요한 변경은 `docs/reports/`에 남기고, 막힌 후속 작업은 `docs/todo/`에 남깁니다.
+</details>
 
-## 추천 사용 시나리오
+## 파일별 역할
 
-- 새 프로젝트를 시작하면서 AI 협업 규칙을 초기에 고정하고 싶은 팀
-- 여러 에이전트와 개발자가 번갈아 작업하는 저장소
-- 제품 문서, 기술 규칙, 작업 기록을 코드와 함께 관리하려는 팀
-- docs-driven 개발 프로세스를 실험하거나 도입하려는 개인 개발자
+작업을 시작할 때마다 `AGENTS.md`와 세 핵심 문서(구조, 사양, 기획안), TODO 목록을 읽습니다. 규칙이 충돌하면 세 핵심 문서를 우선합니다.
 
-## 시작 방법
+| 파일 | 기록할 내용 |
+| --- | --- |
+| [AGENTS.md](ko/AGENTS.md) | 필수 문서, 프로젝트 규칙, 작업 전 체크리스트 |
+| [01 · 구조](ko/docs/01-folder-architecture.md) | 파일을 둘 위치와 폴더별 역할 |
+| [02 · 사양](ko/docs/02-specs.md) | 기술 스택, 구현 규칙, 제약 사항 |
+| [03 · 기획안](ko/docs/03-product-plan.md) | 대상 사용자와 제품의 기능 범위 |
+| [TODO 목록](ko/docs/todo/00-todo-list.md) | 미룬 일의 파일명과 한 줄 요약 · [TODO 양식](ko/docs/todo/_template.md) |
+| [기록 양식](ko/docs/reports/_template.md) | 결정 사항과 근거, 변경 파일, 검증 결과, 다음 작업 |
 
-> **가장 쉬운 방법:** AI에게 다음 내용을 요청하세요:  
-> *"이 워크스페이스에 https://github.com/EunHyeokJung/austin-docs-architecture 를 적용해줘."*  
-> AI가 아래의 모든 과정을 자동으로 처리합니다.
+## 두 세션에 걸쳐 작업하는 예시
 
-### AI 세팅 가이드 (에이전트용)
+회원가입을 마치고 **뒤로 가기**를 누르면 가입 완료 화면이 다시 열립니다. 이 문제를 해결하려면 아직 개발 중인 로그인 API가 필요합니다.
 
-이 템플릿을 프로젝트에 적용하라는 요청을 받은 AI 에이전트는 아래 단계를 **순서대로** 수행하세요:
+1. **첫 세션.** `docs/todo/signup-complete-access-control.md`에 재진입을 막는 방법을 적습니다. TODO 목록에 작업을 한 줄로 요약하고 확인 시점을 ‘로그인 API 연결 시’로 적습니다.
+2. **다음 세션.** 로그인 API를 연결할 에이전트는 TODO 목록에서 이 항목을 찾아 상세 문서를 읽습니다. 사용자에게 이 문제도 함께 고칠지 묻습니다. 나중에 처리하기로 하면 TODO는 그대로 둡니다.
+3. **수정과 기록.** 설계나 사양, 기능 범위가 바뀌면 해당 문서부터 수정합니다. 코드를 고치고 뒤로 가기 동작을 확인합니다. `docs/reports/`에 수정 내용과 테스트 결과를 기록한 뒤 TODO 파일과 목록 항목을 지웁니다.
 
-**Step 1 — 언어 선택**
-- 사용자에게 선호 언어를 질문합니다: **영어(`en/`)** 또는 **한국어(`ko/`)**.
-- 사용자가 지정하지 않으면, 프로젝트의 기존 파일이나 대화 언어로 추론합니다.
+## 라이선스
 
-**Step 2 — 템플릿 번들을 프로젝트 루트에 복사**
-- 선택한 언어 폴더의 `AGENTS.md`와 `docs/`를 프로젝트 루트로 복사합니다:
-
-```bash
-# 한국어
-cp ko/AGENTS.md . && cp -r ko/docs . && rm -rf en ko
-
-# English
-cp en/AGENTS.md . && cp -r en/docs . && rm -rf en ko
-```
-
-**Step 3 — 프로젝트 파악**
-- 프로젝트의 기존 코드베이스를 조회합니다: package.json, 폴더 구조, 소스 파일, 설정 파일 등.
-- 프로젝트가 비어 있거나 코드가 없으면, 사용자에게 아래를 질문합니다:
-  1. 서비스의 핵심 목적, 주요 기능, 타겟 사용자는?
-  2. 사용할 기술 스택은? (프레임워크, 언어, 상태 관리, 스타일링 등)
-  3. 선호하는 폴더 구조, 아키텍처 패턴, 코딩 컨벤션이 있는지?
-
-**Step 4 — 문서 작성**
-- 아래 파일들의 예시/플레이스홀더 내용을 실제 프로젝트 정보로 교체합니다:
-  - `AGENTS.md` — 체크리스트, 코드 규칙, 참조 경로를 프로젝트에 맞게 수정
-  - `docs/01-folder-architecture.md` — 실제 폴더 구조와 책임 정의
-  - `docs/02-specs.md` — 실제 기술 스택, 라이브러리, 구현 규칙 정의
-  - `docs/03-product-plan.md` — 실제 제품 범위, 사용자, 기능 정의
-- 각 문서의 `⚠️ 예시` 경고를 삭제합니다.
-
-**Step 5 — 정리**
-- `AGENTS.md` 최상단의 초기화 주석 블록(`<!-- ... -->`)을 삭제합니다.
-- 이 템플릿 저장소의 `README.md`, `README.ko.md`가 남아 있다면 삭제합니다 (프로젝트 자체 README를 사용해야 합니다).
-
-**세팅 완료 후 프로젝트 구조:**
-
-```text
-.
-├─ AGENTS.md
-├─ docs
-│  ├─ 01-folder-architecture.md
-│  ├─ 02-specs.md
-│  ├─ 03-product-plan.md
-│  ├─ reports
-│  │  └─ _template.md
-│  └─ todo
-│     ├─ 00-todo-list.md
-│     └─ _template.md
-└─ (프로젝트 파일들...)
-```
-
-### 수동 설치
-
-직접 설정하고 싶다면:
-
-1. 이 저장소를 클론 또는 복사합니다.
-2. 원하는 언어의 번들을 프로젝트 루트로 복사합니다:
-
-```bash
-# 한국어
-cp ko/AGENTS.md . && cp -r ko/docs . && rm -rf en ko
-
-# English
-cp en/AGENTS.md . && cp -r en/docs . && rm -rf en ko
-```
-
-3. `AGENTS.md`, `docs/01`, `docs/02`, `docs/03`의 예시 내용을 프로젝트에 맞게 교체합니다.
-4. `AGENTS.md` 최상단의 초기화 주석 블록을 삭제합니다.
-5. 작업 기록은 `docs/reports/`, 후속 작업은 `docs/todo/`에 정리합니다.
-
-## 의도한 워크플로
-
-<img width="960" height="540" alt="agent workflow chart" src="https://github.com/user-attachments/assets/d9f95731-e6d6-4e9f-aed6-90a511294c80" />
-
-## 운영 원칙
-
-- 문서는 참고 자료가 아니라 실행 기준입니다.
-- docs는 프로젝트 운영을 위한 single source of truth(단일 진실의 원천)로 관리합니다.
-- 코드와 문서가 어긋나면 문서를 먼저 맞춥니다.
-- TODO는 한곳에서 찾을 수 있어야 합니다.
-- 작업 기록은 다음 사람과 다음 세션을 위해 남깁니다.
-
-## License
-
-이 저장소는 커스텀 템플릿 라이선스를 사용합니다.
-
-- 프로젝트에 가져다 쓰고 수정할 수 있습니다.
-- 상업용 서비스나 클라이언트 프로젝트에 사용할 수 있습니다.
-- 이 구조 자체를 템플릿, 스타터, 보일러플레이트 상품으로 판매하거나 재배포할 수는 없습니다.
-
-자세한 내용은 [LICENSE](LICENSE)를 참고하세요.
+[커스텀 템플릿 라이선스](LICENSE)에 따라 개인 프로젝트, 고객사 프로젝트, 상용 제품에 사용할 수 있습니다. 템플릿 자체를 판매하거나 다시 배포할 수 없습니다. 프로젝트를 배포할 때는 가급적 라이선스를 함께 포함하세요.

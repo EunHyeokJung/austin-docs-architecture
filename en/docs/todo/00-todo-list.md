@@ -1,8 +1,7 @@
-# TODO List
+# TODO list
 
-> One-line summaries of deferred tasks stored in `docs/todo`.  
-> Agents must check this file before starting work; if a related item exists, read the full TODO document first.  
-> When a TODO is completed, delete its file, write a work record in `docs/reports/`, and remove it from this list.
+Review this index before starting each task. Read the matching file in `docs/todo/` for any related item.
 
-<!-- The entry below is an example. Replace it with your actual project items. -->
-- [TODO] `signup-complete-access-control.md` | Trigger: when login/signup API is connected | Goal: Block back-navigation and re-entry after signup completion; redirect invalid access to login
+Use one line per task with the filename, trigger, and goal. Once a task is complete, record the outcome in `docs/reports/`, then remove the task file and its entry below.
+
+## Open tasks

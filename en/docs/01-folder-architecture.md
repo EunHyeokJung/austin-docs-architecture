@@ -26,7 +26,8 @@ root
 │  ├─ ui                                 # Shared UI components
 │  └─ utils                              # Shared utilities
 │
-├─ docs                                  # ✅ AI agent context folder
+├─ AGENTS.md                             # Agent instructions
+├─ docs                                  # Project documentation
 │  ├─ 01-folder-architecture.md
 │  ├─ 02-specs.md
 │  ├─ 03-product-plan.md

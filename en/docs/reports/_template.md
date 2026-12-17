@@ -12,19 +12,19 @@
 - Task type: (e.g., feature / bugfix / refactor)
 
 ## Summary
-- 
+- Describe the change and its scope.
 
-## Scope of Changes
-- 
+## Decisions and rationale
+- Explain what was decided, why, and which constraints mattered.
 
-## Key Changed Files
-- 
+## Changed files
+- List paths and summarize each change.
 
-## Risks / Issues
-- 
+## Verification
+- List the checks, their results, and anything left unverified.
 
-## Next Steps
-- 
+## Risks and next steps
+- Note unresolved issues and link any follow-up tasks.
 
 ## References
-- Related docs: 
+- Link the relevant project files.

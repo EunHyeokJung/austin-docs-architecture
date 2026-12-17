@@ -10,20 +10,21 @@
 - Agent: (e.g., Codex / Copilot / Gemini, or `none`)
 - Trigger: (e.g., when login/signup API is connected, when admin approval API is finalized)
 
-> When a TODO is completed, delete this file and write a work record in `docs/reports/`.
-
 ## Goal
-- 
+- Describe the expected outcome and why it matters.
 
 ## Requirements
-- 
+- List acceptance criteria and constraints.
 
-## Task Summary
-- 
+## Progress
+- Describe what has been tried and where to resume.
 
 ## Prerequisites
-- 
+- Identify the blocker and the condition for resuming work.
 
 ## References
-- Related docs:
-- todo-list one-liner:
+- Link the relevant project files.
+
+## Index entry
+- Add one line to `docs/todo/00-todo-list.md` with the filename, trigger, and goal.
+- After completion, record the result in `docs/reports/`, then remove this file and its index entry.

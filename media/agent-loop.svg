@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title">
+  <title id="title">Agent Docs Architecture — folded A</title>
+  <defs>
+    <linearGradient id="paper" x1="25%" y1="90%" x2="70%" y2="0%">
+      <stop stop-color="#FF7312"/>
+      <stop offset=".45" stop-color="#FF9413"/>
+      <stop offset=".78" stop-color="#FFC334"/>
+      <stop offset="1" stop-color="#FFDFAB"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="0" y1="1" x2="0" y2="0">
+      <stop stop-color="#A53206"/>
+      <stop offset=".74" stop-color="#EA4F09"/>
+      <stop offset="1" stop-color="#FF6B0C"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#paper)" fill-rule="evenodd" d="
+    M6 112 49 16H78L96 34 105 62
+    Q106.5 66.5 102.5 70L122 112H94L83.5 87H41L30 112Z
+    M62.5 37 49 69H76Z
+    M75 42H93V46H75Z
+    M77.5 51H96V55H77.5Z"/>
+  <path fill="url(#fold)" d="M78 16 96 34H78Z M46.25 75H92Q97.5 75 102.5 70L85.5 87H41Z"/>
+</svg>
